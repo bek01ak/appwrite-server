@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  appwrite:
+    image: appwrite/appwrite:latest
+    container_name: appwrite
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - appwrite-data:/storage
+    environment:
+      - _APP_ENV=production
+      - _APP_OPENSSL_KEY_V1=0000zayniddinbek0000
+      - _APP_DOMAIN=0.0.0.0
+      - _APP_DOMAIN_TARGET=0.0.0.0
+      - _APP_CONSOLE_WHITELIST_ROOT=enabled
+      - _APP_SYSTEM_EMAIL_NAME=Appwrite
+      - _APP_SYSTEM_EMAIL_ADDRESS=no-reply@appwrite.io
+
+volumes:
+  appwrite-data:
